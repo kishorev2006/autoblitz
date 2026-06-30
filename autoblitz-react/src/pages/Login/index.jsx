@@ -83,7 +83,7 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       const driver = await loginDriver(data, phone, pass);
-      setSession({ id: driver.id, role: 'driver', token: driver.token });
+      setSession({ ...driver, role: 'driver' });
       // Short delay for animation smoothness
       setTimeout(() => navigate(ROUTES.DASHBOARD), 300);
     } catch (e) {
