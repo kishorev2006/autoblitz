@@ -68,6 +68,20 @@ export function FirebaseProvider({ children }) {
       });
     } catch (err) {
       console.error('Failed to sync data with backend:', err);
+      if (err.message === 'No token, authorization denied' || err.message === 'Token is not valid' || err.message.includes('401')) {
+        setSession(null);
+        localStorage.removeItem('proauto_session');
+      }
+      
+      // Initialize empty data so the app can render the login screen
+      setData({
+        drivers: [],
+        queue: [],
+        stand: null,
+        queueHistory: [],
+        trips: [],
+        activeTrips: {}
+      });
     }
   };
 

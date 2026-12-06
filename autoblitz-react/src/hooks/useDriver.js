@@ -8,7 +8,11 @@ export function useDriver() {
   const { changeLanguage } = useTranslation();
 
   const driver = useMemo(
-    () => (session && data ? data.drivers.find(d => d.id === session.id) ?? null : null),
+    () => {
+      if (!session || session.role !== 'driver') return null;
+      const fromData = data ? data.drivers?.find(d => d.id === session.id) : null;
+      return fromData || session; // Fallback to session to prevent premature logout
+    },
     [session, data]
   );
 

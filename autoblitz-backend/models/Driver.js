@@ -9,6 +9,9 @@ const driverSchema = new mongoose.Schema({
   lang: { type: String, default: 'en' },
   trips: { type: Number, default: 0 },
   inQueue: { type: Boolean, default: false },
+  todaySessions: { type: Number, default: 0 },
+  totalSessions: { type: Number, default: 0 },
+  lastSessionDate: { type: Date, default: null },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Driver', driverSchema);

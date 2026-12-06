@@ -78,7 +78,23 @@ router.post('/join', auth, async (req, res) => {
     const queueItem = new Queue({ driverId: req.user.id });
     await queueItem.save();
     
-    await Driver.findByIdAndUpdate(req.user.id, { inQueue: true });
+    // Update session stats
+    const driver = await Driver.findById(req.user.id);
+    const now = new Date();
+    const todayStr = now.toDateString();
+    
+    let todaySessions = 1;
+    if (driver.lastSessionDate && new Date(driver.lastSessionDate).toDateString() === todayStr) {
+      todaySessions = (driver.todaySessions || 0) + 1;
+    }
+    const totalSessions = (driver.totalSessions || 0) + 1;
+
+    await Driver.findByIdAndUpdate(req.user.id, { 
+      inQueue: true,
+      todaySessions,
+      totalSessions,
+      lastSessionDate: now
+    });
 
     res.json({ message: 'Successfully joined queue', queueItem });
   } catch (err) {

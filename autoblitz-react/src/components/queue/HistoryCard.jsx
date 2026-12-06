@@ -13,7 +13,7 @@ export default function HistoryCard({ entry }) {
   const { t } = useTranslation();
   const { joinTime, leaveTime, status } = entry;
   const isAdminRemoved = status === 'Completed (Removed by Admin)';
-  const waitStr = formatWait(leaveTime - joinTime);
+  const waitStr = formatWait(new Date(leaveTime).getTime() - new Date(joinTime).getTime());
 
   return (
     <div className="db-history-card">

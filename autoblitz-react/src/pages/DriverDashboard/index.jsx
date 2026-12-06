@@ -18,7 +18,6 @@ import HistoryCard        from '../../components/queue/HistoryCard';
 import DriverMap          from '../../components/dashboard/DriverMap';
 import Alert              from '../../components/common/Alert';
 import { ROUTES }         from '../../constants';
-import { isCompletedStatus } from '../../utils/formatters';
 
 export default function DriverDashboardPage() {
   const [tab, setTab] = useState('home');
@@ -49,14 +48,8 @@ export default function DriverDashboardPage() {
     return (data.queueHistory || []).filter(h => h.driverId === driver.id);
   }, [data, driver]);
 
-  const todayStr = new Date().toDateString();
-  const todayHistory = useMemo(
-    () => driverHistory.filter(h => new Date(h.leaveTime).toDateString() === todayStr),
-    [driverHistory, todayStr]
-  );
-
-  const passengersServed    = todayHistory.filter(h => isCompletedStatus(h.status)).length;
-  const todaySessionsCount  = todayHistory.length + (inQueue ? 1 : 0);
+  const todaySessionsCount = driver.todaySessions || 0;
+  const totalSessionsCount = driver.totalSessions || 0;
 
   // First/second driver for the Current First Driver card
   const firstDriver  = useMemo(() => {
@@ -189,13 +182,13 @@ export default function DriverDashboardPage() {
           <div className="db-tab-content">
             <div className="db-activity-strip">
               <div className="db-activity-item">
-                <div className="db-activity-value">{passengersServed}</div>
-                <div className="db-activity-label" style={{ whiteSpace: 'pre-line' }}>{t('passengersServed')}</div>
+                <div className="db-activity-value">{todaySessionsCount}</div>
+                <div className="db-activity-label" style={{ whiteSpace: 'pre-line' }}>{t('todaysSessions', 'Today\'s\nSessions')}</div>
               </div>
               <div className="db-activity-divider" />
               <div className="db-activity-item">
-                <div className="db-activity-value">{todaySessionsCount}</div>
-                <div className="db-activity-label" style={{ whiteSpace: 'pre-line' }}>{t('todaysSessions')}</div>
+                <div className="db-activity-value">{totalSessionsCount}</div>
+                <div className="db-activity-label" style={{ whiteSpace: 'pre-line' }}>{t('totalSessions', 'Total\nSessions')}</div>
               </div>
               <div className="db-activity-divider" />
               <div className="db-activity-item">

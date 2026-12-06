@@ -5,9 +5,11 @@ const auth = require('../middleware/auth');
 
 router.get('/me', auth, async (req, res) => {
   try {
-    if (req.user.role && req.user.role !== 'driver') return res.status(403).json({ message: 'Unauthorized' });
+    if (req.user.role && req.user.role !== 'driver') {
+      return res.json(null); // Gracefully return null for admin to prevent frontend state wipes during shared localstorage testing
+    }
     const driver = await Driver.findById(req.user.id).select('-pass');
-    if (!driver) return res.status(401).json({ message: 'User not found' });
+    if (!driver) return res.json(null);
     res.json(driver);
   } catch (err) {
     res.status(500).json({ message: err.message });
